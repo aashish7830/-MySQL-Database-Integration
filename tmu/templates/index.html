@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Aashish | Django Developer</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+    <style>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body{
+            background: linear-gradient(135deg,#1e3c72,#2a5298);
+            color:white;
+            overflow-x:hidden;
+        }
+
+        /* Navbar */
+        .navbar{
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            padding:20px 10%;
+        }
+
+        .logo{
+            font-size:22px;
+            font-weight:700;
+        }
+
+        .nav-links a{
+            color:white;
+            text-decoration:none;
+            margin-left:20px;
+            transition:0.3s;
+        }
+
+        .nav-links a:hover{
+            color:#ffd369;
+        }
+
+        /* Hero Section */
+        .hero{
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            padding:60px 10%;
+            flex-wrap:wrap;
+        }
+
+        .hero-text{
+            max-width:500px;
+            animation: slideIn 1.5s ease;
+        }
+
+        .hero-text h1{
+            font-size:40px;
+            margin-bottom:15px;
+        }
+
+        .hero-text p{
+            margin-bottom:20px;
+            opacity:0.9;
+        }
+
+        .btn{
+            padding:10px 20px;
+            border:none;
+            border-radius:25px;
+            background:#ffd369;
+            color:black;
+            cursor:pointer;
+            transition:0.3s;
+        }
+
+        .btn:hover{
+            transform:scale(1.05);
+        }
+
+        .profile-card{
+            background:white;
+            color:black;
+            padding:30px;
+            border-radius:20px;
+            width:300px;
+            text-align:center;
+            animation: fadeIn 2s ease;
+        }
+
+        .profile-card img{
+            width:100px;
+            border-radius:50%;
+            margin-bottom:15px;
+        }
+
+        /* Form Section */
+        .form-section{
+            background:white;
+            color:black;
+            padding:40px 10%;
+            border-radius:30px 30px 0 0;
+            margin-top:50px;
+        }
+
+        .form-container{
+            max-width:500px;
+            margin:auto;
+        }
+
+        .form-container h2{
+            text-align:center;
+            margin-bottom:20px;
+        }
+
+        .input-group{
+            margin-bottom:15px;
+        }
+
+        .input-group input{
+            width:100%;
+            padding:10px;
+            border-radius:8px;
+            border:1px solid #ccc;
+        }
+
+        .submit-btn{
+            width:100%;
+            padding:12px;
+            background:#1e3c72;
+            color:white;
+            border:none;
+            border-radius:25px;
+            cursor:pointer;
+            transition:0.3s;
+        }
+
+        .submit-btn:hover{
+            background:#2a5298;
+            transform:scale(1.05);
+        }
+
+        /* Animations */
+        @keyframes slideIn{
+            from{transform:translateX(-100px);opacity:0;}
+            to{transform:translateX(0);opacity:1;}
+        }
+
+        @keyframes fadeIn{
+            from{opacity:0;}
+            to{opacity:1;}
+        }
+
+        /* Responsive */
+        @media(max-width:768px){
+            .hero{
+                flex-direction:column;
+                text-align:center;
+            }
+
+            .profile-card{
+                margin-top:30px;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <div class="navbar">
+        <div class="logo">Aashish.dev</div>
+        <div class="nav-links">
+            <a href="#">Home</a>
+            <a href="#">About</a>
+            <a href="#">Contact</a>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <div class="hero">
+        <div class="hero-text">
+            <h1>Hi, I'm Aashish 🚀</h1>
+            <p>Django Developer | Data Science Enthusiast | Cybersecurity Learner</p>
+            <button class="btn">Explore More</button>
+        </div>
+
+        <div class="profile-card">
+            <img src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png" alt="profile">
+            <h3>Aashish Saini</h3>
+            <p>B.Tech CSE (Data Science)</p>
+            <p>TMU Moradabad</p>
+        </div>
+    </div>
+
+    <!-- Form Section -->
+    <div class="form-section">
+        <div class="form-container">
+            <h2>Contact Me</h2>
+            <form method="POST">
+                {% csrf_token %}
+                <div class="input-group">
+                    <input type="text" name="name" placeholder="Enter your name" required>
+                </div>
+                <div class="input-group">
+                    <input type="email" name="email" placeholder="Enter your email" required>
+                </div>
+                <div class="input-group">
+                    <input type="text" name="message" placeholder="Your message" required>
+                </div>
+                <button type="submit" class="submit-btn">Send Message</button>
+            </form>
+        </div>
+    </div>
+
+</body>
+</html>
